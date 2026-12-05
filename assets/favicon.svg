@@ -1,4 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#101927"/>
-  <path d="M14 17h38l-8 10H28l-5 7h20L27 51H7l8-10h13l5-7H10z" fill="#ffd047"/>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe68c"/>
+      <stop offset="55%" stop-color="#ffd047"/>
+      <stop offset="100%" stop-color="#d89408"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#070e1b"/>
+  <!-- Royal crown -->
+  <path d="M16 25l4-11 8 6 4-8 4 8 8-6 4 11z" fill="url(#gold)"/>
+  <circle cx="20" cy="12" r="2" fill="#ffe68c"/>
+  <circle cx="32" cy="9.5" r="2.3" fill="#ffe68c"/>
+  <circle cx="44" cy="12" r="2" fill="#ffe68c"/>
+  <!-- Sleek sports car silhouette swoosh -->
+  <path d="M8 38c8-7 20-10 34-8 6 1 11 3 14 5-6-1-12-2-19-2-11 0-20 3-29 5z" fill="#ffffff"/>
+  <path d="M11 44h42l-4 5H15z" fill="url(#gold)"/>
 </svg>
