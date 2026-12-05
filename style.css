@@ -72,3 +72,12 @@ body{background:#f7f8fa;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
 }
 .fleet-details a:is(:hover, :focus-visible) { background: var(--gold); color: var(--night); }
 .fleet-details a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.grid article[hidden] { display: none; }
+
+@media (max-width: 620px) {
+  .grid { grid-template-columns: 1fr; }
+  .fleet-photo img { aspect-ratio: 2 / 1; object-fit: cover; }
+  .dock form { grid-template-columns: 1fr 1fr; }
+  .dock label { min-width: 0; }
+}
