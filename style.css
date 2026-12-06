@@ -1326,10 +1326,53 @@ aside small,
 }
 
 /* FAQ Accordion */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
 .faq-list {
   display: grid;
   gap: 12px;
-  max-width: 860px;
+}
+
+.faq-aside {
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.faq-aside img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.faq-aside-foot {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-aside-foot strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.faq-aside-foot span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .faq-list details {
@@ -1829,7 +1872,7 @@ aside small,
 }
 
 form#enquiry,
-aside {
+.contact aside {
   padding: 28px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -2154,6 +2197,7 @@ footer {
   .offer-spotlight,
   .estimator-box,
   .steps-grid,
+  .faq-layout,
   .contact,
   .promo-pair {
     grid-template-columns: 1fr;
@@ -2335,7 +2379,7 @@ footer {
     margin: -20px -18px 18px;
   }
 
-  aside {
+  .contact aside {
     padding: 20px 18px;
   }
 
