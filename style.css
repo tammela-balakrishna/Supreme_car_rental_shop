@@ -913,10 +913,18 @@ aside small,
 }
 
 /* Offers Image Slider */
+#offers-gallery .section-heading {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
 .slider-controls {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: none;
 }
 
 .slider-btn {
@@ -942,9 +950,12 @@ aside small,
 
 .offer-slider {
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 
 .slider-viewport {
+  width: 100%;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
@@ -954,38 +965,45 @@ aside small,
 
 .slider-track {
   display: flex;
+  width: 100%;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .slider-slide {
   flex: 0 0 100%;
-  min-width: 100%;
+  width: 100%;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: stretch;
 }
 
 .slide-media {
   background: var(--night);
   position: relative;
-  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  min-width: 0;
 }
 
 .slide-media img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 
 .slide-copy {
-  padding: 36px 34px;
+  padding: clamp(20px, 3vw, 36px) clamp(18px, 3vw, 34px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 14px;
+  min-width: 0;
   background: var(--card);
 }
 
@@ -996,12 +1014,12 @@ aside small,
 }
 
 .slide-copy h3 {
-  font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
   color: var(--ink);
 }
 
 .slide-copy p {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--muted);
 }
 
@@ -1032,13 +1050,55 @@ aside small,
   background: var(--night);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .slider-slide {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .slide-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
   }
 
   .slide-copy {
-    padding: 24px 22px;
+    padding: 22px 20px;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 620px) {
+  #offers-gallery .section-heading {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  #offers-gallery .section-heading > div {
+    flex: 1 1 210px;
+  }
+
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.35rem;
+  }
+
+  .slide-copy {
+    padding: 18px 16px 20px;
+    gap: 10px;
+  }
+
+  .slide-copy p {
+    font-size: 0.9rem;
+  }
+
+  .slide-copy .hero-actions {
+    flex-direction: column;
+  }
+
+  .slide-copy .hero-actions .btn {
+    width: 100%;
   }
 }
 

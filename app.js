@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01 }
     );
     revealNodes.forEach((node) => observer.observe(node));
   }
@@ -415,10 +415,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       let touchStartX = 0;
+      let touchStartY = 0;
       slider.addEventListener(
         "touchstart",
         (event) => {
           touchStartX = event.changedTouches[0].clientX;
+          touchStartY = event.changedTouches[0].clientY;
           stopAuto();
         },
         { passive: true }
@@ -427,7 +429,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "touchend",
         (event) => {
           const deltaX = event.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(deltaX) > 40) {
+          const deltaY = event.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
             goTo(deltaX < 0 ? current + 1 : current - 1);
           }
           startAuto();
