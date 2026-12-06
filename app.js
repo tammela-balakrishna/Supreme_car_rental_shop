@@ -207,6 +207,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Fleet category filters (Home & Fleet page)
   const filters = document.querySelectorAll("[data-filter]");
   const cards = document.querySelectorAll("[data-type]");
+  const carsHead = document.querySelector('[data-group="cars"]');
+  const vansHead = document.querySelector('[data-group="vans"]');
 
   filters.forEach((button) => {
     button.addEventListener("click", () => {
@@ -217,6 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
       cards.forEach((card) => {
         card.hidden = filter !== "All" && card.dataset.type !== filter;
       });
+
+      if (carsHead) {
+        carsHead.hidden = filter === "Van";
+      }
+      if (vansHead) {
+        vansHead.hidden = filter !== "All" && filter !== "Van";
+      }
     });
   });
 
